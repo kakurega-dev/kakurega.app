@@ -325,14 +325,13 @@ export class SearchService {
 			: [new Set<string>(), new Set<string>()];
 
 		const query = this.notesRepository.createQueryBuilder('note')
-			.innerJoinAndSelect('note.user', 'user')
+			.innerJoinAndSelect('note.user', 'user', 'user.hideSearchResult = FALSE')
 			.leftJoinAndSelect('note.reply', 'reply')
 			.leftJoinAndSelect('note.renote', 'renote')
 			.leftJoinAndSelect('reply.user', 'replyUser')
 			.leftJoinAndSelect('renote.user', 'renoteUser');
 
 		query.where('note.id IN (:...noteIds)', { noteIds: res.hits.map(x => x.id) });
-		query.innerJoinAndSelect('note.user', 'user', 'user.hideSearchResult = FALSE');
 
 		this.queryService.generateBlockedHostQueryForNote(query);
 		this.queryService.generateSuspendedUserQueryForNote(query);

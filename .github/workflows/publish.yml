@@ -26,7 +26,7 @@ jobs:
       exists: ${{ steps.check-tag.outputs.exists }}
       version: ${{ steps.package-version.outputs.current-version }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7.0.1
         with:
             fetch-depth: 0
 
@@ -52,16 +52,18 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     needs:
       - create-tag
     if: github.repository_owner == 'kakurega-dev' && (github.event_name == 'workflow_dispatch' || needs.create-tag.outputs.exists == 'false')
     strategy:
       fail-fast: false
       matrix:
-        platform:
-          - linux/amd64
-          - linux/arm64
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-latest
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
     steps:
       - name: Prepare
         run: |

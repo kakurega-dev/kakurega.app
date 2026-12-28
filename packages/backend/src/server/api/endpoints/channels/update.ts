@@ -63,7 +63,7 @@ export const paramDef = {
 			},
 		},
 		announcement: { type: 'string', nullable: true, minLength: 1, maxLength: 2048 },
-		color: { type: 'string', minLength: 1, maxLength: 16 },
+		color: { type: 'string', minLength: 1, maxLength: 16, pattern: '^#(?:[0-9a-fA-F]{3}){1,2}$' },
 		isSensitive: { type: 'boolean', nullable: true },
 		allowRenoteToExternal: { type: 'boolean', nullable: true },
 	},

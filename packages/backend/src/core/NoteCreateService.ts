@@ -154,11 +154,11 @@ class NotificationManager {
 				this.notificationService.createNotification(x.target, 'renote', {
 					noteId: this.note.id,
 					targetNoteId: this.note.renoteId!,
-				}, this.notifier.id);
+				}, this.notifier.id, this.note);
 			} else {
 				this.notificationService.createNotification(x.target, x.reason, {
 					noteId: this.note.id,
-				}, this.notifier.id);
+				}, this.notifier.id, this.note);
 			}
 		}
 	}

@@ -1402,12 +1402,6 @@ type DriveStreamRequest = operations['drive___stream']['requestBody']['content']
 type DriveStreamResponse = operations['drive___stream']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
-type EmailAddressAvailableRequest = operations['email-address___available']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type EmailAddressAvailableResponse = operations['email-address___available']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
 type EmojiAdded = {
     emoji: EmojiDetailed;
 };
@@ -1871,8 +1865,6 @@ declare namespace entities {
         DriveFoldersUpdateResponse,
         DriveStreamRequest,
         DriveStreamResponse,
-        EmailAddressAvailableRequest,
-        EmailAddressAvailableResponse,
         EmojiRequest,
         EmojiResponse,
         EmojisResponse,
