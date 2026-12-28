@@ -64,7 +64,7 @@ export class NoteNotificationService implements OnApplicationShutdown {
 		matchedTargets.forEach(x => {
 			this.notificationService.createNotification(x.userId, 'note', {
 				noteId: note.id,
-			}, noteUser.id);
+			}, noteUser.id, note);
 		});
 	}
 

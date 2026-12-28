@@ -8,7 +8,7 @@ jobs:
     name: Check latest version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7.0.1
 
       - name: get package version
         id: package-version
